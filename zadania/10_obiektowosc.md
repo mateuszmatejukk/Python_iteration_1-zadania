@@ -39,5 +39,48 @@ print(customer2)
 ```
 ## Zadanie 2
 ```python
+from decimal import Decimal
 
+
+class Product:
+    def __init__(self, sku: str, unit_price: Decimal) -> None:
+        if not isinstance(sku, str):
+            raise TypeError('SKU must be string!')
+        normalized_sku = sku.strip().upper()
+        if normalized_sku == "":
+            raise ValueError('SKU cannot be empty!')
+        if not isinstance(unit_price, Decimal):
+            raise TypeError('Unit price must be Decimal!')
+        if not unit_price.is_finite() or unit_price < 0:
+            raise ValueError('Unit price must be finite and non negative!')
+        self.sku = normalized_sku
+        self.unit_price = unit_price
+
+
+    def line_value(self, quantity: int) -> Decimal:
+        if type(quantity) is not int:
+            raise TypeError('Quantity must be int, not bool')
+        if quantity <= 0:
+            raise ValueError('Quantity must be positive')
+        return quantity * self.unit_price
+
+
+    def __repr__(self) -> str:
+        return f'Product(sku={self.sku!r},unit_price={self.unit_price})'
+
+product = Product('SQL',Decimal('49.90'))
+print(product)
+print(product.line_value(2))
+product2 = Product('Python',Decimal('0'))
+print(product2)
+print(product2.line_value(2))
+try:
+    product3 = Product('PySpark',Decimal('-29.99'))
+    print(product3)
+except(ValueError) as e:
+    print(e)
+try:
+    print(product.line_value(True))
+except(TypeError) as e:
+    print(e)
 ```
