@@ -84,3 +84,51 @@ try:
 except(TypeError) as e:
     print(e)
 ```
+## Zadanie 3
+```python
+from decimal import Decimal
+
+
+class PaymentOrder:
+    def __init__(self, order_id: int, amount: Decimal, status: str) -> None:
+        if type(order_id) is not int:
+            raise TypeError('Order id must be int, not bool')
+        if order_id <= 0:
+            raise ValueError('Order id must be positive')
+        if not isinstance(amount, Decimal):
+            raise TypeError('Amount must be Decimal type')
+        if not amount.is_finite() or amount < 0:
+            raise ValueError('Amount must be finite and non-negative')
+        if not isinstance(status, str):
+            raise TypeError('Status must be string!')
+        normalized_status = status.strip().lower()
+        if normalized_status not in {'paid', 'pending', 'cancelled'}:
+            raise ValueError('Unsupported status')
+        self.order_id = order_id
+        self.amount = amount
+        self.status = normalized_status
+
+    def is_paid(self) -> bool:
+        return self.status == 'paid'
+
+    def mark_paid(self) -> None:
+        if self.status == 'cancelled':
+            raise ValueError('Cancelled order cannot be paid')
+        self.status = 'paid'
+
+order = PaymentOrder(1001, Decimal('300'), 'pending')
+print(order.is_paid())
+order.mark_paid()
+print(order.is_paid())
+print(order.status)
+
+print(order.mark_paid())
+print(order.status)
+
+cancelled_order = PaymentOrder(1002, Decimal('500'), 'cancelled')
+try:
+    cancelled_order.mark_paid()
+except ValueError as e:
+    print(e)
+print(cancelled_order.status)
+```
