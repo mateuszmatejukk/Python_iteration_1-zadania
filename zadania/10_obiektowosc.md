@@ -132,3 +132,26 @@ except ValueError as e:
     print(e)
 print(cancelled_order.status)
 ```
+## Zadanie 4
+```python
+class PaymentBatch:
+    def __init__(self, source: str) -> None:
+        if not isinstance(source, str):
+            raise TypeError('Source must be string!')
+        self.source = source
+        self.orders = []
+
+
+    def add(self,order: PaymentOrder) -> None:
+        if not isinstance(order, PaymentOrder):
+            raise TypeError('Order must be from payment order!')
+        self.orders.append(order)
+
+    def paid_revenue(self) -> Decimal:
+        total_amount = Decimal('0')
+        for order in self.orders:
+            if order.is_paid() is True:
+                total_amount += order.amount
+        return total_amount
+```
+## Zadanie 5
