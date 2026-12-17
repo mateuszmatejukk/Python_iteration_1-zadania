@@ -38,3 +38,17 @@ for order in orders:
 
 print(paid_revenue)
 ```
+## Zadanie 3
+```python
+def get_customer_orders(customer_id: int, orders: list[dict]) -> list[dict]:
+    customer_orders = []
+    for order in orders:
+        if customer_id == order['customer_id']:
+            customer_orders.append(order)
+    return customer_orders
+print(get_customer_orders(1, orders))
+```
+## Zadanie 4
+```python
+
+```
